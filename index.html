@@ -1,783 +1,675 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Avolv Energy Technologies — Africa Does Not Wait. Africa Leads.</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --black: #080808;
-    --red: #CC0000;
-    --gold: #C9A84C;
-    --white: #F5F5F0;
-    --gray: #111111;
-    --mgray: #666666;
-  }
-
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 60px;
-    background: rgba(8,8,8,0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-
-  .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 26px;
-    letter-spacing: 6px;
-    color: var(--white);
-    text-decoration: none;
-  }
-
-  .nav-logo span { color: var(--red); }
-
-  .nav-links {
-    display: flex;
-    gap: 40px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: rgba(245,245,240,0.6);
-    text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 1.5px;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--white); }
-
-  .nav-cta {
-    padding: 10px 28px;
-    border: 1px solid rgba(255,255,255,0.2);
-    color: var(--white) !important;
-    font-size: 12px !important;
-    letter-spacing: 2px !important;
-    text-transform: uppercase;
-    transition: all 0.2s !important;
-  }
-
-  .nav-cta:hover {
-    background: var(--white) !important;
-    color: var(--black) !important;
-    border-color: var(--white) !important;
-  }
-
-  /* ── HERO ── */
-  #hero {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    padding: 0 40px;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 60% 50% at 50% 60%, rgba(204,0,0,0.07) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 40% at 20% 20%, rgba(201,168,76,0.04) 0%, transparent 60%);
-  }
-
-  .hero-eyebrow {
-    font-size: 12px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 32px;
-    opacity: 0;
-    animation: rise 1s ease forwards 0.3s;
-  }
-
-  .hero-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(80px, 18vw, 200px);
-    line-height: 0.85;
-    letter-spacing: 4px;
-    margin-bottom: 32px;
-    opacity: 0;
-    animation: rise 1s ease forwards 0.5s;
-  }
-
-  .hero-title .line2 {
-    color: var(--red);
-    display: block;
-  }
-
-  .hero-tagline {
-    font-size: clamp(16px, 2vw, 22px);
-    font-weight: 300;
-    color: rgba(245,245,240,0.5);
-    letter-spacing: 1px;
-    margin-bottom: 56px;
-    opacity: 0;
-    animation: rise 1s ease forwards 0.7s;
-  }
-
-  .hero-tagline em {
-    color: var(--gold);
-    font-style: normal;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    opacity: 0;
-    animation: rise 1s ease forwards 0.9s;
-  }
-
-  .btn-red {
-    padding: 16px 48px;
-    background: var(--red);
-    color: var(--white);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: opacity 0.2s;
-  }
-
-  .btn-red:hover { opacity: 0.85; }
-
-  .btn-outline {
-    padding: 16px 48px;
-    border: 1px solid rgba(245,245,240,0.25);
-    color: var(--white);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: all 0.2s;
-  }
-
-  .btn-outline:hover {
-    border-color: var(--white);
-    background: rgba(255,255,255,0.05);
-  }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    opacity: 0;
-    animation: rise 1s ease forwards 1.2s;
-  }
-
-  .scroll-hint span {
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--mgray);
-    text-transform: uppercase;
-  }
-
-  .scroll-line {
-    width: 1px;
-    height: 40px;
-    background: linear-gradient(to bottom, var(--red), transparent);
-    animation: scrollPulse 2s ease infinite;
-  }
-
-  /* ── PRODUCT PANELS — TESLA STYLE ── */
-  .product-panel {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    text-align: center;
-    padding: 120px 60px 60px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .panel-01 { background: var(--gray); }
-  .panel-02 { background: var(--black); }
-  .panel-03 {
-    background: linear-gradient(180deg, var(--gray) 0%, var(--black) 100%);
-  }
-
-  .panel-accent {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .panel-01 .panel-accent {
-    background: radial-gradient(ellipse 50% 40% at 50% 80%, rgba(204,0,0,0.08) 0%, transparent 70%);
-  }
-
-  .panel-02 .panel-accent {
-    background: radial-gradient(ellipse 50% 40% at 50% 80%, rgba(201,168,76,0.06) 0%, transparent 70%);
-  }
-
-  .panel-03 .panel-accent {
-    background: radial-gradient(ellipse 50% 40% at 50% 80%, rgba(204,0,0,0.1) 0%, transparent 70%);
-  }
-
-  .panel-content { position: relative; z-index: 2; }
-
-  .panel-tag {
-    font-size: 11px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 20px;
-  }
-
-  .panel-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(56px, 10vw, 120px);
-    line-height: 0.9;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-  }
-
-  .panel-sub {
-    font-size: clamp(14px, 1.5vw, 18px);
-    font-weight: 300;
-    color: rgba(245,245,240,0.5);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 32px;
-  }
-
-  .panel-desc {
-    max-width: 500px;
-    margin: 0 auto 40px;
-    font-size: 16px;
-    font-weight: 300;
-    color: rgba(245,245,240,0.6);
-    line-height: 1.8;
-  }
-
-  .panel-actions {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-  }
-
-  .btn-gold {
-    padding: 14px 40px;
-    background: var(--gold);
-    color: var(--black);
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: opacity 0.2s;
-  }
-
-  .btn-gold:hover { opacity: 0.85; }
-
-  /* ── DIVIDER TICKER ── */
-  .ticker {
-    background: var(--red);
-    padding: 14px 0;
-    overflow: hidden;
-  }
-
-  .ticker-track {
-    display: flex;
-    animation: slide 25s linear infinite;
-    white-space: nowrap;
-  }
-
-  .ticker-item {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 16px;
-    letter-spacing: 5px;
-    color: var(--white);
-    padding: 0 50px;
-  }
-
-  .ticker-dot {
-    color: var(--gold);
-    margin: 0 4px;
-  }
-
-  /* ── MISSION PANEL ── */
-  #mission {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 120px 60px;
-    background: var(--black);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .mission-word {
-    position: absolute;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 30vw;
-    color: rgba(204,0,0,0.04);
-    line-height: 1;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    white-space: nowrap;
-    pointer-events: none;
-  }
-
-  .mission-inner {
-    max-width: 900px;
-    text-align: center;
-    position: relative;
-    z-index: 2;
-  }
-
-  .mission-headline {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(48px, 8vw, 96px);
-    line-height: 1.05;
-    margin-bottom: 40px;
-    color: var(--white);
-  }
-
-  .mission-headline .red { color: var(--red); }
-  .mission-headline .gold { color: var(--gold); }
-
-  .mission-text {
-    font-size: 20px;
-    font-weight: 300;
-    color: rgba(245,245,240,0.55);
-    line-height: 1.9;
-    max-width: 700px;
-    margin: 0 auto 20px;
-  }
-
-  /* ── MARKETS ── */
-  #markets {
-    background: var(--gray);
-    padding: 120px 60px;
-  }
-
-  .markets-header {
-    text-align: center;
-    margin-bottom: 80px;
-  }
-
-  .section-eyebrow {
-    font-size: 11px;
-    letter-spacing: 5px;
-    color: var(--red);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .section-heading {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(48px, 7vw, 88px);
-    line-height: 0.95;
-    color: var(--white);
-  }
-
-  .flags-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: rgba(255,255,255,0.04);
-  }
-
-  .flag-card {
-    background: var(--black);
-    padding: 60px 48px;
-    text-align: center;
-    transition: background 0.3s;
-    cursor: default;
-  }
-
-  .flag-card:hover { background: var(--gray); }
-
-  .flag-emoji {
-    font-size: 56px;
-    margin-bottom: 24px;
-    display: block;
-  }
-
-  .flag-country {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 40px;
-    letter-spacing: 4px;
-    color: var(--white);
-    margin-bottom: 16px;
-  }
-
-  .flag-desc {
-    font-size: 15px;
-    font-weight: 300;
-    color: rgba(245,245,240,0.45);
-    line-height: 1.7;
-  }
-
-  .flag-status {
-    display: inline-block;
-    margin-top: 24px;
-    padding: 6px 20px;
-    border: 1px solid var(--red);
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--red);
-    text-transform: uppercase;
-  }
-
-  /* ── CONTACT ── */
-  #contact {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 120px 60px;
-    background: var(--black);
-    position: relative;
-    overflow: hidden;
-  }
-
-  #contact::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(204,0,0,0.08) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .contact-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(56px, 10vw, 120px);
-    line-height: 0.9;
-    margin-bottom: 24px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .contact-sub {
-    font-size: 18px;
-    font-weight: 300;
-    color: rgba(245,245,240,0.5);
-    max-width: 480px;
-    line-height: 1.8;
-    margin-bottom: 48px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .contact-email {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    letter-spacing: 4px;
-    color: var(--gold);
-    margin-bottom: 16px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .contact-address {
-    font-size: 13px;
-    color: var(--mgray);
-    letter-spacing: 1px;
-    margin-bottom: 48px;
-    position: relative;
-    z-index: 2;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--gray);
-    padding: 32px 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid rgba(255,255,255,0.04);
-  }
-
-  .footer-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 20px;
-    letter-spacing: 6px;
-    color: var(--white);
-  }
-
-  .footer-logo span { color: var(--red); }
-
-  .footer-tagline {
-    font-size: 13px;
-    font-style: italic;
-    color: var(--mgray);
-  }
-
-  .footer-copy {
-    font-size: 11px;
-    color: var(--mgray);
-    letter-spacing: 1px;
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes slide {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 1; }
-  }
-
-  /* ── MOBILE ── */
-  @media (max-width: 768px) {
-    nav { padding: 18px 24px; }
-    .nav-links { display: none; }
-    #hero, #mission, #contact { padding: 100px 24px 60px; }
-    .product-panel { padding: 100px 24px 60px; height: auto; min-height: 100vh; }
-    #markets { padding: 80px 24px; }
-    .flags-row { grid-template-columns: 1fr; }
-    .hero-actions, .panel-actions { flex-direction: column; align-items: center; }
-    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avolv Energy Technologies — Africa Does Not Wait. Africa Leads.</title>
+  <style>
+    :root {
+      --bg:    #040408;
+      --card:  #08080f;
+      --red:   #CC0000;
+      --redL:  #ff3333;
+      --gold:  #B8860B;
+      --goldL: #DAA520;
+      --txt:   #BBBBBB;
+      --dim:   #444;
+      --white: #EEEEEE;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ───────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(4,4,8,0.92);
+      border-bottom: 1px solid #111;
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 900; letter-spacing: 4px;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--dim); text-decoration: none; font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--goldL); }
+    @media(max-width:640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 9px; letter-spacing: 1px; }
+    }
+
+    /* ── HERO ──────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      border-bottom: 1px solid #111;
+    }
+    .hero-eyebrow {
+      font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 28px; font-weight: 700;
+    }
+    .hero-h1 {
+      font-size: clamp(42px, 9vw, 110px);
+      font-weight: 900; letter-spacing: -2px; line-height: 1;
+      color: var(--white); margin-bottom: 16px;
+    }
+    .hero-h1 em { color: var(--red); font-style: normal; }
+    .hero-sub {
+      font-size: clamp(12px, 2vw, 15px);
+      letter-spacing: 6px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 52px; font-weight: 500;
+    }
+    .hero-sub span { color: var(--dim); }
+    .btn-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      padding: 14px 32px; font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px; transition: all .2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--red); color: #fff;
+    }
+    .btn-primary:hover { background: var(--redL); }
+    .btn-outline {
+      background: transparent; color: var(--goldL);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover { background: var(--gold); color: #000; }
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px; letter-spacing: 4px; color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    /* ── TICKER ────────────────────────────── */
+    .ticker-wrap {
+      overflow: hidden; background: #060609;
+      border-top: 1px solid #111; border-bottom: 1px solid #111;
+      padding: 10px 0;
+    }
+    .ticker {
+      display: flex; width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker span {
+      white-space: nowrap; padding: 0 24px;
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--dim);
+    }
+    .ticker span.red { color: var(--red); }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION BASE ──────────────────────── */
+    section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+    @media(max-width:640px) { section { padding: 70px 20px; } }
+
+    .section-eyebrow {
+      font-size: 9px; letter-spacing: 5px; color: var(--red);
+      text-transform: uppercase; font-weight: 700; margin-bottom: 16px;
+    }
+    .section-h2 {
+      font-size: clamp(28px, 5vw, 54px); font-weight: 900;
+      color: var(--white); letter-spacing: -1px; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .section-h2 em { color: var(--red); font-style: normal; }
+    hr.div {
+      border: none; border-top: 1px solid #111;
+      width: 100%; margin: 0;
+    }
+
+    /* ── PRODUCTS ──────────────────────────── */
+    .product {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center; padding: 100px 40px;
+      max-width: 1100px; margin: 0 auto;
+      border-bottom: 1px solid #0e0e14;
+    }
+    .product.reverse { direction: rtl; }
+    .product.reverse > * { direction: ltr; }
+    @media(max-width:768px) {
+      .product { grid-template-columns: 1fr; direction: ltr; gap: 40px;
+        padding: 70px 20px; }
+      .product.reverse { direction: ltr; }
+    }
+    .product-num {
+      font-size: 9px; letter-spacing: 5px; color: var(--dim);
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .product-label {
+      font-size: 9px; letter-spacing: 5px; color: var(--red);
+      text-transform: uppercase; font-weight: 700; margin-bottom: 20px;
+    }
+    .product-h3 {
+      font-size: clamp(26px, 4vw, 44px); font-weight: 900;
+      color: var(--white); letter-spacing: -1px; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .product-tagline {
+      font-size: 13px; color: var(--goldL); font-weight: 600;
+      letter-spacing: 1px; margin-bottom: 16px;
+      text-transform: uppercase; font-size: 11px;
+    }
+    .product-desc {
+      font-size: 15px; color: var(--txt); line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .product-specs { margin-bottom: 32px; }
+    .spec-row {
+      display: flex; gap: 12px; align-items: flex-start;
+      margin-bottom: 8px; font-size: 13px; color: #555;
+    }
+    .spec-row::before {
+      content: '→'; color: var(--red); flex-shrink: 0; margin-top: 1px;
+    }
+    .spec-row strong { color: var(--txt); }
+    .product-visual {
+      background: var(--card);
+      border: 1px solid #111;
+      border-radius: 4px;
+      padding: 48px 32px;
+      text-align: center;
+      min-height: 280px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+    }
+    .visual-icon { font-size: 56px; margin-bottom: 8px; }
+    .visual-label {
+      font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--dim);
+    }
+    .visual-stat {
+      font-size: 32px; font-weight: 900; color: var(--red);
+      letter-spacing: -1px;
+    }
+    .visual-unit { font-size: 11px; color: var(--gold); letter-spacing: 2px; }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px; border-radius: 2px;
+      font-size: 9px; letter-spacing: 3px; font-weight: 700;
+      text-transform: uppercase; margin-top: 8px;
+    }
+    .badge-dev { background: #1a0a00; color: #ff8800; border: 1px solid #3a1a00; }
+    .badge-build { background: #0a1020; color: #5599ff; border: 1px solid #1a2a48; }
+    .badge-concept { background: #0a0a18; color: #9966ff; border: 1px solid #1a1a38; }
+
+    /* ── MANIFESTO ─────────────────────────── */
+    #manifesto {
+      padding: 100px 40px; text-align: center;
+      border-top: 1px solid #0e0e14;
+      border-bottom: 1px solid #0e0e14;
+      background: #060609;
+    }
+    .manifesto-inner { max-width: 800px; margin: 0 auto; }
+    .manifesto-h2 {
+      font-size: clamp(32px, 6vw, 68px); font-weight: 900;
+      color: var(--white); line-height: 1.1; margin-bottom: 32px;
+      letter-spacing: -2px;
+    }
+    .manifesto-h2 em { color: var(--red); font-style: normal; }
+    .manifesto-body {
+      font-size: 17px; line-height: 1.9; color: var(--txt);
+      margin-bottom: 32px;
+    }
+    .manifesto-line {
+      font-size: 11px; letter-spacing: 4px; color: var(--gold);
+      text-transform: uppercase; font-weight: 600;
+    }
+    @media(max-width:640px) { #manifesto { padding: 70px 20px; } }
+
+    /* ── MARKETS ───────────────────────────── */
+    .markets-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      margin-top: 48px;
+    }
+    @media(max-width:768px) {
+      .markets-grid { grid-template-columns: 1fr; }
+    }
+    .market-card {
+      background: var(--card); border: 1px solid #111;
+      border-radius: 4px; padding: 32px 24px;
+      position: relative;
+    }
+    .market-flag { font-size: 36px; margin-bottom: 12px; }
+    .market-country {
+      font-size: 13px; font-weight: 800; letter-spacing: 3px;
+      color: var(--white); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .market-desc {
+      font-size: 13px; color: #444; line-height: 1.7; margin-bottom: 16px;
+    }
+    .market-status {
+      font-size: 8px; letter-spacing: 3px; font-weight: 700;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+    }
+    .status-active {
+      background: #071207; color: #33cc66; border: 1px solid #1a3a1a;
+    }
+    .status-pipeline {
+      background: #0a0a18; color: #666; border: 1px solid #1a1a28;
+    }
+
+    /* ── TEAM ──────────────────────────────── */
+    #team {
+      padding: 100px 40px; max-width: 1100px; margin: 0 auto;
+      border-bottom: 1px solid #0e0e14;
+    }
+    @media(max-width:640px) { #team { padding: 70px 20px; } }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; margin-top: 48px;
+    }
+    .team-card {
+      background: var(--card); border: 1px solid #111;
+      border-radius: 4px; padding: 32px 24px;
+    }
+    .team-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--red); display: flex; align-items: center;
+      justify-content: center; font-size: 22px; font-weight: 900;
+      color: #fff; margin-bottom: 16px;
+    }
+    .team-name {
+      font-size: 15px; font-weight: 800; color: var(--white);
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-size: 9px; letter-spacing: 3px; color: var(--red);
+      text-transform: uppercase; font-weight: 700; margin-bottom: 12px;
+    }
+    .team-bio { font-size: 12px; color: #444; line-height: 1.7; }
+    .team-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .team-tag {
+      font-size: 8px; letter-spacing: 2px; color: var(--gold);
+      border: 1px solid #1a1400; background: #0a0800;
+      padding: 3px 8px; border-radius: 2px; text-transform: uppercase;
+    }
+
+    /* ── CONTACT ───────────────────────────── */
+    #contact {
+      padding: 100px 40px; text-align: center;
+      background: #060609;
+      border-top: 1px solid #0e0e14;
+    }
+    .contact-inner { max-width: 640px; margin: 0 auto; }
+    .contact-h2 {
+      font-size: clamp(28px, 5vw, 52px); font-weight: 900;
+      color: var(--white); letter-spacing: -1px; margin-bottom: 16px;
+    }
+    .contact-h2 em { color: var(--red); font-style: normal; }
+    .contact-sub {
+      font-size: 14px; color: #444; margin-bottom: 40px; line-height: 1.7;
+    }
+    .contact-card {
+      background: var(--card); border: 1px solid #111;
+      border-radius: 4px; padding: 40px 32px; margin-bottom: 24px;
+    }
+    .contact-email {
+      font-size: clamp(12px, 2.5vw, 16px); font-weight: 700;
+      color: var(--goldL); letter-spacing: 1px; margin-bottom: 8px;
+      word-break: break-all;
+    }
+    .contact-addr { font-size: 12px; color: #333; margin-bottom: 28px; }
+    @media(max-width:640px) { #contact { padding: 70px 20px; } }
+
+    /* ── FOOTER ────────────────────────────── */
+    footer {
+      padding: 40px; text-align: center;
+      border-top: 1px solid #0e0e14;
+      background: var(--bg);
+    }
+    .footer-logo {
+      font-size: 14px; font-weight: 900; letter-spacing: 4px;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .footer-logo span { color: var(--red); }
+    .footer-tagline {
+      font-size: 10px; letter-spacing: 2px; color: var(--dim);
+      font-style: italic; margin-bottom: 16px;
+    }
+    .footer-copy { font-size: 10px; color: #222; letter-spacing: 1px; }
+  </style>
 </head>
 <body>
 
-<!-- NAV -->
+<!-- ── NAV ───────────────────────────────────── -->
 <nav>
-  <a href="#hero" class="nav-logo">AVOLV<span>.</span></a>
+  <a class="nav-logo" href="#hero">AVOLV<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#egm">EGM</a></li>
     <li><a href="#llyana">Llyana</a></li>
     <li><a href="#reactor">Reactor</a></li>
     <li><a href="#markets">Markets</a></li>
-    <li><a href="#contact" class="nav-cta">Contact</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-eyebrow">Africa's Energy Future — Built in Africa</div>
-  <h1 class="hero-title">
-    AVOLV
-    <span class="line2">ENERGY</span>
-  </h1>
-  <p class="hero-tagline">Road Energy &nbsp;·&nbsp; Nuclear AI &nbsp;·&nbsp; <em>Microreactor</em></p>
-  <div class="hero-actions">
-    <a href="#egm" class="btn-red">Discover Our Products</a>
-    <a href="#contact" class="btn-outline">Partner With Us</a>
+<!-- ── HERO ──────────────────────────────────── -->
+<section id="hero" style="padding-top:140px;max-width:100%;border-bottom:1px solid #0e0e14;">
+  <p class="hero-eyebrow">Africa's Energy Future — Built in Africa</p>
+  <h1 class="hero-h1">AVOLV<br><em>ENERGY</em></h1>
+  <p class="hero-sub">Road Energy <span>·</span> Nuclear AI <span>·</span> <em style="color:var(--gold);font-style:normal;">Microreactor</em></p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="#egm">Discover Our Products</a>
+    <a class="btn btn-outline" href="#contact">Partner With Us</a>
   </div>
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
+  <p class="hero-scroll">↓ scroll</p>
 </section>
 
-<!-- EGM PANEL -->
-<div class="product-panel panel-01" id="egm">
-  <div class="panel-accent"></div>
-  <div class="panel-content">
-    <div class="panel-tag">Product 01</div>
-    <h2 class="panel-title">ENERGY<br>GENERATING<br>MAT</h2>
-    <p class="panel-sub">Clean Energy From Every Truck</p>
-    <p class="panel-desc">
-      Vehicle-activated road mats deployed at mine entrances,
-      port gates and industrial corridors.
-      Every truck that passes generates clean electricity.
-      Deployable now. No grid required.
+<!-- ── TICKER ─────────────────────────────────── -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="red">ENERGY GENERATING MAT</span><span>·</span>
+    <span>LLYANA AI PLATFORM</span><span>·</span>
+    <span class="red">AVOLV MICROREACTOR</span><span>·</span>
+    <span>RWANDA</span><span>·</span>
+    <span>BOTSWANA</span><span>·</span>
+    <span>SOUTH AFRICA</span><span>·</span>
+    <span class="red">AFRICA DOES NOT WAIT</span><span>·</span>
+    <span>AFRICA LEADS</span><span>·</span>
+    <!-- repeat for seamless loop -->
+    <span class="red">ENERGY GENERATING MAT</span><span>·</span>
+    <span>LLYANA AI PLATFORM</span><span>·</span>
+    <span class="red">AVOLV MICROREACTOR</span><span>·</span>
+    <span>RWANDA</span><span>·</span>
+    <span>BOTSWANA</span><span>·</span>
+    <span>SOUTH AFRICA</span><span>·</span>
+    <span class="red">AFRICA DOES NOT WAIT</span><span>·</span>
+    <span>AFRICA LEADS</span><span>·</span>
+  </div>
+</div>
+<hr class="div">
+
+<!-- ── PRODUCT 01: EGM ───────────────────────── -->
+<div class="product" id="egm">
+  <div>
+    <p class="product-num">Product 01</p>
+    <p class="product-label">Energy Generating Mat</p>
+    <h3 class="product-h3">Clean Energy<br><span style="color:var(--red);">From Every<br>Descent</span></h3>
+    <p class="product-tagline">Gravitational Braking Energy · Recovered</p>
+    <p class="product-desc">
+      Vehicle-activated road mats installed flush into active mine haul roads
+      on downhill grades. As loaded heavy vehicles descend, gravitational
+      braking energy — otherwise wasted in retarding brakes — is captured
+      and converted to clean electricity via a dual-stage piezoelectric and
+      electromagnetic mechanism. No surface disruption. No operational changes required.
     </p>
-    <div class="panel-actions">
-      <a href="#contact" class="btn-red">Enquire Now</a>
-      <a href="#contact" class="btn-outline">Learn More</a>
+    <div class="product-specs">
+      <div class="spec-row"><strong>Deployment:</strong> Recessed flush into downhill mine haul road grades ≥12%</div>
+      <div class="spec-row"><strong>Primary vehicle:</strong> CAT 797F class · 555T GVW</div>
+      <div class="spec-row"><strong>Output model:</strong> Energy-as-a-Service · $0.10/kWh · Avolv retains all hardware</div>
+      <div class="spec-row"><strong>Stage:</strong> Prototype development · BIUST laboratory partnership active</div>
+    </div>
+    <div class="btn-row" style="justify-content:flex-start;">
+      <a class="btn btn-primary" href="#contact">Enquire Now</a>
     </div>
   </div>
-  <div></div>
-</div>
-
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-track">
-    <span class="ticker-item">ENERGY GENERATING MAT<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">LLYANA AI PLATFORM<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">AVOLV MICROREACTOR<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">RWANDA<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">BOTSWANA<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">SOUTH AFRICA<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">AFRICA DOES NOT WAIT<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">AFRICA LEADS<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">ENERGY GENERATING MAT<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">LLYANA AI PLATFORM<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">AVOLV MICROREACTOR<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">RWANDA<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">BOTSWANA<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">SOUTH AFRICA<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">AFRICA DOES NOT WAIT<span class="ticker-dot">·</span></span>
-    <span class="ticker-item">AFRICA LEADS<span class="ticker-dot">·</span></span>
+  <div class="product-visual">
+    <div class="visual-icon">⚡</div>
+    <div class="visual-label">Simulation-Projected Output</div>
+    <div class="visual-stat">1.76</div>
+    <div class="visual-unit">kWh · Per Truck Pass</div>
+    <div style="margin-top:16px;font-size:10px;color:#333;letter-spacing:1px;">
+      54.9% System Efficiency · 14.2° Grade
+    </div>
+    <span class="status-badge badge-dev">In Development</span>
   </div>
 </div>
+<hr class="div">
 
-<!-- LLYANA PANEL -->
-<div class="product-panel panel-02" id="llyana">
-  <div class="panel-accent"></div>
-  <div class="panel-content">
-    <div class="panel-tag">Product 02</div>
-    <h2 class="panel-title" style="color: var(--gold);">LLYANA</h2>
-    <p class="panel-sub">Africa's Nuclear AI Platform</p>
-    <p class="panel-desc">
-      The intelligence layer that manages Africa's energy grid.
-      Real-time monitoring. Smart optimisation.
-      Built for governments, utilities and industrial operators
-      across the continent.
+<!-- ── PRODUCT 02: LLYANA ─────────────────────── -->
+<div class="product reverse" id="llyana">
+  <div>
+    <p class="product-num">Product 02</p>
+    <p class="product-label">Llyana AI Platform</p>
+    <h3 class="product-h3">Africa's<br><span style="color:var(--red);">Nuclear AI<br>Platform</span></h3>
+    <p class="product-tagline">Real-Time Grid Intelligence · Built for Africa</p>
+    <p class="product-desc">
+      The intelligence layer that manages Africa's energy infrastructure.
+      Real-time monitoring, smart optimisation, and predictive analytics
+      built for governments, utilities, and industrial operators across
+      the continent. Six core modules. Designed for low-bandwidth, high-stakes
+      environments.
     </p>
-    <div class="panel-actions">
-      <a href="#contact" class="btn-gold">Enquire Now</a>
-      <a href="#contact" class="btn-outline">Learn More</a>
+    <div class="product-specs">
+      <div class="spec-row"><strong>Architecture:</strong> 6 modules · Reactor Core, Grid, Analytics and more</div>
+      <div class="spec-row"><strong>Lead developer:</strong> Leon Maunge · Futurify Design · Gaborone</div>
+      <div class="spec-row"><strong>Target clients:</strong> Governments · Utilities · Industrial operators</div>
+      <div class="spec-row"><strong>Stage:</strong> Active build · Milestone 2 at 90%</div>
+    </div>
+    <div class="btn-row" style="justify-content:flex-start;">
+      <a class="btn btn-primary" href="#contact">Enquire Now</a>
     </div>
   </div>
-  <div></div>
+  <div class="product-visual">
+    <div class="visual-icon">🧠</div>
+    <div class="visual-label">Platform Modules</div>
+    <div class="visual-stat">6</div>
+    <div class="visual-unit">Core Modules · Active</div>
+    <div style="margin-top:16px;font-size:10px;color:#333;letter-spacing:1px;">
+      Grid · Reactor · Analytics · Safety · Forecast · Reporting
+    </div>
+    <span class="status-badge badge-build">In Active Build</span>
+  </div>
 </div>
+<hr class="div">
 
-<!-- REACTOR PANEL -->
-<div class="product-panel panel-03" id="reactor">
-  <div class="panel-accent"></div>
-  <div class="panel-content">
-    <div class="panel-tag">Product 03</div>
-    <h2 class="panel-title">AVOLV<br><span style="color:var(--red)">MICRO</span><br>REACTOR</h2>
-    <p class="panel-sub">Africa's First Microreactor</p>
-    <p class="panel-desc">
-      Continuous clean base-load power for mines,
-      data centers, hospitals and industrial facilities.
-      No weather dependency. No grid required.
-      24 hours. 365 days. Guaranteed.
+<!-- ── PRODUCT 03: REACTOR ────────────────────── -->
+<div class="product" id="reactor">
+  <div>
+    <p class="product-num">Product 03</p>
+    <p class="product-label">Avolv Microreactor</p>
+    <h3 class="product-h3">Africa's First<br><span style="color:var(--red);">Proprietary<br>Microreactor</span></h3>
+    <p class="product-tagline">Base-Load Clean Power · 24/7 · No Weather Dependency</p>
+    <p class="product-desc">
+      Continuous clean base-load power for mines, data centres, hospitals,
+      and industrial facilities. No weather dependency. No grid required.
+      24 hours. 365 days. A proprietary reactor design developed from first
+      principles — conceived and owned entirely within Africa.
     </p>
-    <div class="panel-actions">
-      <a href="#contact" class="btn-red">Enquire Now</a>
-      <a href="#contact" class="btn-outline">Learn More</a>
+    <div class="product-specs">
+      <div class="spec-row"><strong>Design basis:</strong> Proprietary · IP held in physical secured format</div>
+      <div class="spec-row"><strong>Target market:</strong> Off-grid industrial · Mines · Data centres</div>
+      <div class="spec-row"><strong>Institution:</strong> BIUST strategic partnership · MoU AET/MOU/BIUST/2026/001</div>
+      <div class="spec-row"><strong>Stage:</strong> Conceptual design · IP protection in progress</div>
+    </div>
+    <div class="btn-row" style="justify-content:flex-start;">
+      <a class="btn btn-primary" href="#contact">Enquire Now</a>
     </div>
   </div>
-  <div></div>
+  <div class="product-visual">
+    <div class="visual-icon">⚛️</div>
+    <div class="visual-label">Output Class</div>
+    <div class="visual-stat">MW</div>
+    <div class="visual-unit">Continuous Base-Load</div>
+    <div style="margin-top:16px;font-size:10px;color:#333;letter-spacing:1px;">
+      Zero Weather Dependency · Guaranteed Uptime
+    </div>
+    <span class="status-badge badge-concept">Concept Stage</span>
+  </div>
 </div>
+<hr class="div">
 
-<!-- MISSION -->
-<section id="mission">
-  <div class="mission-word">AFRICA</div>
-  <div class="mission-inner">
-    <h2 class="mission-headline">
-      <span class="red">AFRICA</span><br>
-      DOES NOT WAIT.<br>
-      <span class="gold">AFRICA LEADS.</span>
-    </h2>
-    <p class="mission-text">
-      We are not a foreign company entering Africa.
-      We are not extracting from Africa.
+<!-- ── MANIFESTO ──────────────────────────────── -->
+<div id="manifesto">
+  <div class="manifesto-inner">
+    <h2 class="manifesto-h2">AFRICA DOES<br>NOT <em>WAIT.</em><br>AFRICA LEADS.</h2>
+    <p class="manifesto-body">
+      We are not a foreign company entering Africa.<br>
+      We are not extracting from Africa.<br><br>
       We are building Africa's energy future
       from inside Africa — at a price nobody else can match.
-    </p>
-    <p class="mission-text">
-      Founded in Botswana. Operating in Rwanda.
+      <br><br>
+      Founded in Botswana. Operating in Rwanda.<br>
       Scaling across the continent.
     </p>
+    <p class="manifesto-line">Founded 2026 · Gaborone, Botswana</p>
   </div>
-</section>
+</div>
+<hr class="div">
 
-<!-- MARKETS -->
-<section id="markets">
-  <div class="markets-header">
-    <div class="section-eyebrow">Where We Operate</div>
-    <h2 class="section-heading">OUR MARKETS</h2>
-  </div>
-  <div class="flags-row">
-    <div class="flag-card">
-      <span class="flag-emoji">🇷🇼</span>
-      <div class="flag-country">RWANDA</div>
-      <p class="flag-desc">
+<!-- ── MARKETS ────────────────────────────────── -->
+<section id="markets" style="max-width:1100px;margin:0 auto;border-bottom:1px solid #0e0e14;">
+  <p class="section-eyebrow">Where We Operate</p>
+  <h2 class="section-h2">OUR <em>MARKETS</em></h2>
+  <div class="markets-grid">
+    <div class="market-card">
+      <div class="market-flag">🇷🇼</div>
+      <div class="market-country">Rwanda</div>
+      <p class="market-desc">
         First entry market. Government partnership pathway active.
         Rwanda Atomic Energy Board engaged.
-        Africa's fastest-moving clean energy market.
+        Africa's fastest-moving clean energy regulatory environment.
       </p>
-      <span class="flag-status">Active</span>
+      <span class="market-status status-active">Active</span>
     </div>
-    <div class="flag-card">
-      <span class="flag-emoji">🇧🇼</span>
-      <div class="flag-country">BOTSWANA</div>
-      <p class="flag-desc">
+    <div class="market-card">
+      <div class="market-flag">🇧🇼</div>
+      <div class="market-country">Botswana</div>
+      <p class="market-desc">
         Home market. World-class mining sector.
         Government energy partnership pathway.
-        Largest diamond mines in the world.
+        BIUST institutional research partnership formalised.
       </p>
-      <span class="flag-status">Active</span>
+      <span class="market-status status-active">Active</span>
     </div>
-    <div class="flag-card">
-      <span class="flag-emoji">🇿🇦</span>
-      <div class="flag-country">SOUTH AFRICA</div>
-      <p class="flag-desc">
+    <div class="market-card">
+      <div class="market-flag">🇿🇦</div>
+      <div class="market-country">South Africa</div>
+      <p class="market-desc">
         Most mature IPP market in Africa.
         1,500 operating mines.
         Direct mine corporate PPA pathway.
       </p>
-      <span class="flag-status">Pipeline</span>
+      <span class="market-status status-pipeline">Pipeline</span>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <p class="section-eyebrow" style="position:relative;z-index:2;">Get In Touch</p>
-  <h2 class="contact-title">PARTNER<br>WITH<br><span style="color:var(--red)">AVOLV</span></h2>
-  <p class="contact-sub">
-    Mines. Ports. Governments. Investors.
-    If you need clean energy at a price that works —
-    we want to hear from you.
-  </p>
-  <div class="contact-email">AVOLVENERGY@GMAIL.COM</div>
-  <div class="contact-address">
-    P O Box 11199, Tatitown, Francistown, Botswana
-  </div>
-  <a href="mailto:avolvenergy@gmail.com" class="btn-red" style="position:relative;z-index:2;">
-    Send Enquiry
-  </a>
-</section>
+<!-- ── TEAM ───────────────────────────────────── -->
+<div id="team">
+  <p class="section-eyebrow">The People Building This</p>
+  <h2 class="section-h2">OUR <em>TEAM</em></h2>
+  <div class="team-grid">
 
-<!-- FOOTER -->
+    <div class="team-card">
+      <div class="team-avatar">M</div>
+      <div class="team-name">Milton Munikwa</div>
+      <div class="team-role">Founder & Chief Executive Officer</div>
+      <p class="team-bio">
+        Self-taught nuclear engineer and systems architect. Founded Avolv at 21.
+        Inventor of the Energy Generating Mat (Patent BW-P-2026-9, CIPA Botswana).
+        Building Africa's energy future from Gaborone.
+      </p>
+      <div class="team-tags">
+        <span class="team-tag">Nuclear Systems</span>
+        <span class="team-tag">IP Strategy</span>
+        <span class="team-tag">Electrical Engineering</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar" style="background:var(--gold);color:#000;">L</div>
+      <div class="team-name">Leon Maunge</div>
+      <div class="team-role">Lead Developer · Llyana AI</div>
+      <p class="team-bio">
+        Software architect building the Llyana AI nuclear intelligence platform.
+        Futurify Design, Gaborone. Six-module platform architecture. Earmarked CTO.
+      </p>
+      <div class="team-tags">
+        <span class="team-tag">AI Systems</span>
+        <span class="team-tag">Platform Architecture</span>
+        <span class="team-tag">Gaborone</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar" style="background:#1a2a58;">K</div>
+      <div class="team-name">Dr. Keaboka Sethebe</div>
+      <div class="team-role">Strategic Partner & Advisor · BIUST</div>
+      <p class="team-bio">
+        Strategic academic partner. Signed NDA. Named on grant applications.
+        Botswana International University of Science and Technology.
+      </p>
+      <div class="team-tags">
+        <span class="team-tag">BIUST</span>
+        <span class="team-tag">Strategy</span>
+        <span class="team-tag">Research</span>
+      </div>
+    </div>
+
+    <div class="team-card" style="border-style:dashed;border-color:#1a1a22;">
+      <div class="team-avatar" style="background:#111;color:#333;font-size:28px;">+</div>
+      <div class="team-name" style="color:#333;">Co-Founder · Nuclear Engineer</div>
+      <div class="team-role">Position Open</div>
+      <p class="team-bio" style="color:#222;">
+        Seeking a female South African nuclear engineer with PhD.
+        15% equity. Outreach active via NECSA, WiN Global, NWU, SAYNPS.
+      </p>
+      <div class="team-tags">
+        <span class="team-tag" style="color:#222;border-color:#111;">Nuclear Engineering</span>
+        <span class="team-tag" style="color:#222;border-color:#111;">South Africa</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+<hr class="div">
+
+<!-- ── CONTACT ────────────────────────────────── -->
+<div id="contact">
+  <div class="contact-inner">
+    <p class="section-eyebrow" style="text-align:center;">Get In Touch</p>
+    <h2 class="contact-h2">PARTNER WITH <em>AVOLV</em></h2>
+    <p class="contact-sub">
+      Mines. Ports. Governments. Investors.<br>
+      If you need clean energy at a price that works — we want to hear from you.
+    </p>
+    <div class="contact-card">
+      <p class="contact-email">Avolvenergytechnologies@gmail.com</p>
+      <p class="contact-addr">P O Box 11199, Tatitown, Francistown, Botswana</p>
+      <a class="btn btn-primary" href="mailto:Avolvenergytechnologies@gmail.com">Send Enquiry</a>
+    </div>
+    <p style="font-size:11px;color:#222;letter-spacing:1px;">
+      Registered: Kelebeletse Holdings · Rwanda &amp; Botswana
+    </p>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
 <footer>
   <div class="footer-logo">AVOLV<span>.</span></div>
-  <div class="footer-tagline">"Africa Does Not Wait. Africa Leads."</div>
-  <div class="footer-copy">© 2026 Avolv Energy Technologies</div>
+  <p class="footer-tagline">"Africa Does Not Wait. Africa Leads."</p>
+  <p class="footer-copy">© 2026 Avolv Energy Technologies · All Rights Reserved · Patent BW-P-2026-9</p>
 </footer>
 
 </body>
